@@ -44,13 +44,13 @@ function App(){
   ].join('\n')
   try {
    await navigator.clipboard.writeText(result)
-   setShared('Score copied! Ready to paste.')
+   setShared('Score copied')
   } catch {
    setShared(result)
   }
  }
  const v=view,rank=thresholds.filter(n=>n<=v.score).length-1
- return <main><header><div className="brand"><Ball/></div><button className="sound" aria-pressed={!muted} onClick={()=>{mute.current=!mute.current;setMuted(mute.current);if(!mute.current)noise('hit')}}><Icon name={muted?'mute':'sound'}/> Sound {muted?'off':'on'}</button></header>
+ return <main><header><button className="sound" aria-pressed={!muted} onClick={()=>{mute.current=!mute.current;setMuted(mute.current);if(!mute.current)noise('hit')}}><Icon name={muted?'mute':'sound'}/> Sound {muted?'off':'on'}</button></header>
  <section className="intro"><h1>Natural <em>Hand Positions</em></h1><p>Head the ball to Gyökeres’ natural hand positions.</p></section>
  <section className="stats" aria-label="Match scoreboard">{[['clock','Time left','0:'+String(v.time).padStart(2,'0'),'red'],['hand','Natural Hand Positions',v.hits,'green'],['miss','Unnatural Positions',v.miss,'red'],['bolt','Combo','×'+multiplier(v.streak),'yellow']].map(([icon,label,value,color])=><div className="stat" key={label}><span className={'stat-icon '+color}><Icon name={String(icon)}/></span><div><small>{label}</small><strong>{icon==='clock'&&v.time===60?'1:00':value}</strong></div></div>)}</section>
  <section className="stadium"><div className={'pitch '+v.phase} onClick={()=>shoot()}><Markings/>
