@@ -7,7 +7,7 @@ import './style.css'
 const phrases=['Better than Buffon!','Neuer who?','Gurpreet cannot even!','Nothing unnatural about that.','Prime Casillas!','Hand of Gyök.','Alisson could never.']
 const ranks=['Sunday League Keeper','Gurpreet Singh Sandhu','Premier League Shot Stopper','Prime Buffon','Manuel Neuer','Viktor Gyökeres: The Natural One']
 const thresholds=[0,40,65,75,90,120]
-const idleLine='VAR is checking… absolutely nothing.'
+const idleLine='Fogging natural position standards'
 const pick=(list:string[])=>list[Math.floor(Math.random()*list.length)]
 const multiplier=(streak:number)=>Math.min(4,1+Math.floor(streak/5))
 function initial(){return {phase:'ready' as 'ready'|'live'|'ended',score:0,hits:0,miss:0,streak:0,time:60,end:0,expires:0,id:0,visible:false,x:50,y:50,line:idleLine,impact:null as null|{id:number,x:number,y:number,text:string,at:number}}}
@@ -18,7 +18,7 @@ function App(){
  const flush=()=>setView({...game.current})
  function noise(key:string){if(!mute.current){const a=sounds[key];a.currentTime=0;void a.play().catch(()=>{})}}
  function spawn(now:number){const g=game.current;g.id++;g.visible=true;g.x=15+Math.random()*70;g.y=22+Math.random()*56;g.expires=now+600+Math.max(0,g.end-now)/60}
- function miss(){const g=game.current;g.streak=0;g.miss++;g.line=pick(['VAR says: fresh air.','That one found row Z.','No contact. Play on.']);noise('miss')}
+ function miss(){const g=game.current;g.streak=0;g.miss++;g.line=pick(['I did not see it.','No contact. Play on.']);noise('miss')}
  function tick(){const g=game.current;if(g.phase!=='live')return
   const now=Date.now();g.time=Math.max(0,Math.ceil((g.end-now)/1000))
   if(!g.time){g.phase='ended';g.visible=false;g.impact=null;g.line='Full time. VAR has declined to comment.';const next=Math.max(readBest(),best,g.score);setBest(next);try{localStorage.setItem('natural-hand-best',String(next))}catch{}noise('whistle')}
@@ -27,7 +27,7 @@ function App(){
   flush()
  }
  useEffect(()=>{if(view.phase!=='live')return;const timer=window.setInterval(tick,40);document.body.classList.add('playing');document.addEventListener('visibilitychange',tick);return ()=>{clearInterval(timer);document.body.classList.remove('playing');document.removeEventListener('visibilitychange',tick)}},[view.phase])
- function start(){const now=Date.now();game.current={...initial(),phase:'live',end:now+60000,line:'Kick-off! Keep an eye on those hands.'};setShared('');spawn(now);noise('whistle');flush()}
+ function start(){const now=Date.now();game.current={...initial(),phase:'live',end:now+60000,line:'Kick-off! Hit Gyok and his hands in their natural position'};setShared('');spawn(now);noise('whistle');flush()}
  function shoot(id?:number){const g=game.current,now=Date.now();if(g.phase!=='live'||!g.visible)return;if(now>=g.end||now>=g.expires){tick();return}
   if(id===undefined){miss();flush();return}if(id!==g.id)return
   g.visible=false;g.expires=now+400;g.hits++;g.streak++;g.score+=multiplier(g.streak);g.impact={id,x:g.x,y:g.y,text:pick(phrases),at:now}
