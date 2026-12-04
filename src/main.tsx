@@ -4,9 +4,9 @@ import {Ball,Icon,Markings} from './graphics'
 import keeper from '../images/gyok.png'
 import './style.css'
 
-const phrases=['Better than Buffon!','Neuer who?','Gurpreet cannot even!','Nothing unnatural about that.','Prime Casillas!','Hand of Gyök.','Naturally world-class.','FIFA, explain this.','Alisson could never.']
+const phrases=['Better than Buffon!','Neuer who?','Gurpreet cannot even!','Nothing unnatural about that.','Prime Casillas!','Hand of Gyök.','Alisson could never.']
 const ranks=['Sunday League Keeper','Gurpreet Singh Sandhu','Premier League Shot Stopper','Prime Buffon','Manuel Neuer','Viktor Gyökeres: The Natural One']
-const thresholds=[0,10,25,45,70,100]
+const thresholds=[0,40,65,75,90,120]
 const idleLine='VAR is checking… absolutely nothing.'
 const pick=(list:string[])=>list[Math.floor(Math.random()*list.length)]
 const multiplier=(streak:number)=>Math.min(4,1+Math.floor(streak/5))
@@ -31,7 +31,7 @@ function App(){
  function shoot(id?:number){const g=game.current,now=Date.now();if(g.phase!=='live'||!g.visible)return;if(now>=g.end||now>=g.expires){tick();return}
   if(id===undefined){miss();flush();return}if(id!==g.id)return
   g.visible=false;g.expires=now+400;g.hits++;g.streak++;g.score+=multiplier(g.streak);g.impact={id,x:g.x,y:g.y,text:pick(phrases),at:now}
-  g.line=g.streak>=15?'FIFA has requested his gloves for science.':g.streak>=10?'Neuer is deleting his highlights.':g.streak>=5?'VAR has officially given up.':pick(['Both hands in their natural habitat.','Textbook. According to his lawyer.','Check complete. Somehow.'])
+  g.line=g.streak>=15?'All clear, nothing to see here lads':g.streak>=10?'115 out of 115 times that is a handball':g.streak>=5?'115 angles checked, all clear here':pick(['Both hands in their natural position.','All clear','Check complete'])
   noise('hit');flush()
  }
  async function share() {
